@@ -1147,7 +1147,7 @@ sub main {
   exit 1;
 }
 1 core/boot/version
-2025.1122.1659
+2026.1212.0313
 1 core/gen/lib
 gen.pl
 34 core/gen/gen.pl
@@ -6187,7 +6187,7 @@ sub std {
 
 sub entropy {
   local $_;
-  my $sum = sum @_;
+  my $sum = sum grep $_ > 0, @_;
   my $t = 0;
   $t += $_ / $sum * ($_ > 0 ? -log2($_ / $sum) : 0) for @_;
   $t;

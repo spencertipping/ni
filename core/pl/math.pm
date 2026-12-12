@@ -144,7 +144,7 @@ sub std {
 
 sub entropy {
   local $_;
-  my $sum = sum @_;
+  my $sum = sum grep $_ > 0, @_;
   my $t = 0;
   $t += $_ / $sum * ($_ > 0 ? -log2($_ / $sum) : 0) for @_;
   $t;
