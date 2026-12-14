@@ -57,6 +57,14 @@ sub interp {
   @r;
 }
 
+sub quantiles($@)
+{
+  # quantiles([0.1, 0.5, 0.9, 0.99], x1, x2, ..., xn) -> (p10, p50, p90, p99)
+  my $qs = shift;
+  my @xs = sort {$a <=> $b} @_;
+  map interp($_, @xs[$_ * $#xs, min $#xs, $_ * $#xs + 1]), @$qs;
+}
+
 ## Vector Functions
 sub proj($$)
 { local $_; my ($a, $b) = @_;

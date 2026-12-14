@@ -1147,7 +1147,7 @@ sub main {
   exit 1;
 }
 1 core/boot/version
-2026.1212.0313
+2026.1214.0523
 1 core/gen/lib
 gen.pl
 34 core/gen/gen.pl
@@ -6040,7 +6040,7 @@ BEGIN {
   *hdmv = \&hdfs_mv;
   *yak = \&yarn_application_kill;
 }
-183 core/pl/math.pm
+191 core/pl/math.pm
 # Math utility functions.
 # Mostly geometric and statistical stuff.
 
@@ -6098,6 +6098,14 @@ sub interp {
     shift; shift;
   }
   @r;
+}
+
+sub quantiles($@)
+{
+  # quantiles([0.1, 0.5, 0.9, 0.99], x1, x2, ..., xn) -> (p10, p50, p90, p99)
+  my $qs = shift;
+  my @xs = sort {$a <=> $b} @_;
+  map interp($_, @xs[$_ * $#xs, min $#xs, $_ * $#xs + 1]), @$qs;
 }
 
 ## Vector Functions
