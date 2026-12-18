@@ -1147,7 +1147,7 @@ sub main {
   exit 1;
 }
 1 core/boot/version
-2026.1214.0630
+2026.1218.0534
 1 core/gen/lib
 gen.pl
 34 core/gen/gen.pl
@@ -6103,10 +6103,10 @@ sub interp {
 sub quantiles($@)
 {
   # quantiles([0.1, 0.5, 0.9, 0.99], x1, x2, ..., xn) -> (p10, p50, p90, p99)
-  my $qs = shift;
+  my $qs = shift; return () unless @_;
   my @xs = sort {$a <=> $b} @_;
-  map interp($_ * @xs - int($_ * @xs),
-             @xs[$_ * $#xs, min $#xs, $_ * $#xs + 1]), @$qs;
+  map { my $i = $_ * $#xs;
+        interp($i - int($i), @xs[int($i), min $#xs, int($i + 1)]) } @$qs;
 }
 
 ## Vector Functions
